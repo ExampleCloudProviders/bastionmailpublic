@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started | Bastionmail</title>
+<meta name="description" content="Environments, conventions, pagination, idempotency and errors.">
+<meta property="og:title" content="Getting started | Bastionmail">
+<meta property="og:description" content="Environments, conventions, pagination, idempotency and errors.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#4f46e5;--primary-dark:#3730a3;--accent:#22d3ee;--ink:#0f172a;--hero-from:#1e1b4b;--hero-to:#4338ca;--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/dmarc-manager.html">New: DMARC Manager is now generally available <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Bastionmail home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Bastionmail Partner API</a></p><h1>Getting started</h1><p class="lead-dark">Environments, conventions, pagination, idempotency and errors.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html" class="active">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html">Customers</a><a href="resellers.html">Resellers</a><a href="subscriptions.html">Subscriptions</a><a href="scheduled-changes.html">Scheduled changes</a><a href="addons.html">Add-ons</a><a href="mailboxes.html">Mailboxes and console access</a><a href="validation.html">Order validation and policies</a><a href="webhooks.html">Webhooks</a><a href="billing.html">Statements</a><a class="docs-md" href="bastionmail-api.md">Download as Markdown</a></aside><article class="docs-content prose"><h3>Sandbox</h3>
+<p>Every registered partner receives sandbox credentials from the Partner Portal (Settings → API clients). The sandbox mirrors production: orders are provisioned against simulated mail tenants and no charges are created.</p>
+<h3>Conventions</h3>
+<ul><li>Requests and responses are JSON, UTF-8. Dates are ISO 8601 in UTC.</li><li>Identifiers are opaque strings prefixed by type: <code>cus_</code>, <code>rsl_</code>, <code>sub_</code>, <code>add_</code>, <code>mbx_</code>, <code>chg_</code>.</li><li>Lists are paginated with <code>limit</code> (max 200) and <code>cursor</code>; the response holds <code>next_cursor</code>.</li><li>Send an <code>Idempotency-Key</code> header on every POST. Retries with the same key return the original result for 24 hours.</li><li>Rate limit: 600 requests per minute per client. Exceeding it returns <code>429</code> with a <code>Retry-After</code> header.</li></ul>
+<h3>Errors</h3>
+<p>Errors use HTTP status codes and a JSON body with a machine-readable <code>code</code>.</p>
+<pre class="code" data-lang="json"><code>{
+  &quot;error&quot;: {
+    &quot;code&quot;: &quot;quantity_below_minimum&quot;,
+    &quot;message&quot;: &quot;Email Protection requires at least 5 mailboxes.&quot;,
+    &quot;field&quot;: &quot;quantity&quot;
+  }
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td>400</td><td>Validation failed; see <code>code</code> and <code>field</code></td></tr><tr><td>401</td><td>Missing or expired access token</td></tr><tr><td>403</td><td>The client lacks the scope or the resource belongs to another partner</td></tr><tr><td>404</td><td>Resource not found</td></tr><tr><td>409</td><td>Conflict with the current state (for example cancelling a cancelled subscription)</td></tr><tr><td>422</td><td>Business rule violated (see Order validation and policies)</td></tr><tr><td>429</td><td>Rate limit exceeded</td></tr></tbody></table></div><nav class="docs-pager"><a href="index.html">← Overview</a><a href="authentication.html">Authentication →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a><p>Cloud email security for organisations of every size, delivered through a global network of partners.</p>
+<p class="small">Bastionmail Security, Inc.<br>500 Congress Avenue, Suite 1400, Austin, TX 78701, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/email-protection.html">Bastionmail Email Protection</a></li><li><a href="../products/archiving.html">Bastionmail Archiving</a></li><li><a href="../products/awareness-training.html">Bastionmail Awareness Training</a></li><li><a href="../products/dmarc-manager.html">Bastionmail DMARC Manager</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Bastionmail Security, Inc.. All rights reserved.</span><span>bastionmail.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

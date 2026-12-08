@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog and pricing | Bastionmail</title>
+<meta name="description" content="Products, editions, add-ons, units, terms and partner prices.">
+<meta property="og:title" content="Catalog and pricing | Bastionmail">
+<meta property="og:description" content="Products, editions, add-ons, units, terms and partner prices.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#4f46e5;--primary-dark:#3730a3;--accent:#22d3ee;--ink:#0f172a;--hero-from:#1e1b4b;--hero-to:#4338ca;--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/dmarc-manager.html">New: DMARC Manager is now generally available <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Bastionmail home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Bastionmail Partner API</a></p><h1>Catalog and pricing</h1><p class="lead-dark">Products, editions, add-ons, units, terms and partner prices.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html" class="active">Catalog and pricing</a><a href="customers.html">Customers</a><a href="resellers.html">Resellers</a><a href="subscriptions.html">Subscriptions</a><a href="scheduled-changes.html">Scheduled changes</a><a href="addons.html">Add-ons</a><a href="mailboxes.html">Mailboxes and console access</a><a href="validation.html">Order validation and policies</a><a href="webhooks.html">Webhooks</a><a href="billing.html">Statements</a><a class="docs-md" href="bastionmail-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>The catalog lists every product you can sell, with its unit, terms, quantity limits, upgrade paths and your partner cost next to the suggested retail price (MSRP). Prices change at most once a month and are announced 30 days ahead through <code>GET /catalog/price-changes</code>.</p>
+<div class="endpoint" id="get-catalog-products">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/catalog/products</code></div>
+<h4>List products</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>type</td><td>query</td><td>string</td><td>no</td><td><code>base</code> or <code>addon</code></td></tr><tr><td>currency</td><td>query</td><td>string</td><td>no</td><td><code>USD</code>, <code>EUR</code> or <code>GBP</code>; default is the partner currency</td></tr><tr><td>status</td><td>query</td><td>string</td><td>no</td><td><code>active</code> (default) or <code>retired</code></td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;sku&quot;: &quot;BM-EP-ADV&quot;,
+      &quot;name&quot;: &quot;Email Protection Advanced&quot;,
+      &quot;family&quot;: &quot;Email Protection&quot;,
+      &quot;edition&quot;: &quot;Advanced&quot;,
+      &quot;type&quot;: &quot;base&quot;,
+      &quot;unit&quot;: &quot;mailbox&quot;,
+      &quot;terms&quot;: [
+        {
+          &quot;term&quot;: &quot;P1M&quot;,
+          &quot;billing_frequency&quot;: [
+            &quot;monthly&quot;
+          ],
+          &quot;msrp&quot;: 4.5,
+          &quot;partner_cost&quot;: 3.15
+        },
+        {
+          &quot;term&quot;: &quot;P1Y&quot;,
+          &quot;billing_frequency&quot;: [
+            &quot;monthly&quot;,
+            &quot;upfront&quot;
+          ],
+          &quot;msrp&quot;: 3.9,
+          &quot;partner_cost&quot;: 2.73
+        },
+        {
+          &quot;term&quot;: &quot;P3Y&quot;,
+          &quot;billing_frequency&quot;: [
+            &quot;upfront&quot;
+          ],
+          &quot;msrp&quot;: 3.5,
+          &quot;partner_cost&quot;: 2.45
+        }
+      ],
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;min_quantity&quot;: 5,
+      &quot;max_quantity&quot;: 50000,
+      &quot;trial&quot;: {
+        &quot;available&quot;: true,
+        &quot;days&quot;: 30,
+        &quot;max_quantity&quot;: 100
+      },
+      &quot;upgrade_to&quot;: [],
+      &quot;downgrade_to&quot;: [
+        &quot;BM-EP-STD&quot;
+      ],
+      &quot;compatible_addons&quot;: [
+        &quot;BM-ARC&quot;,
+        &quot;BM-SAT&quot;
+      ],
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="get-catalog-products-sku">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/catalog/products/{sku}</code></div>
+<h4>Get a product</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>sku</td><td>path</td><td>string</td><td>yes</td><td>Product code, for example <code>BM-ARC</code></td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;sku&quot;: &quot;BM-ARC&quot;,
+  &quot;name&quot;: &quot;Archiving&quot;,
+  &quot;type&quot;: &quot;addon&quot;,
+  &quot;unit&quot;: &quot;mailbox&quot;,
+  &quot;requires&quot;: [
+    &quot;BM-EP-STD&quot;,
+    &quot;BM-EP-ADV&quot;
+  ],
+  &quot;quantity_rule&quot;: &quot;equal_to_base&quot;,
+  &quot;terms&quot;: [
+    {
+      &quot;term&quot;: &quot;P1M&quot;,
+      &quot;msrp&quot;: 1.6,
+      &quot;partner_cost&quot;: 1.12
+    },
+    {
+      &quot;term&quot;: &quot;P1Y&quot;,
+      &quot;msrp&quot;: 1.35,
+      &quot;partner_cost&quot;: 0.95
+    }
+  ],
+  &quot;currency&quot;: &quot;USD&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="get-catalog-price-changes">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/catalog/price-changes</code></div>
+<h4>List announced price changes</h4>
+<p>Price changes take effect on the first day of a month and are listed at least 30 days before.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;sku&quot;: &quot;BM-EP-STD&quot;,
+      &quot;term&quot;: &quot;P1Y&quot;,
+      &quot;currency&quot;: &quot;USD&quot;,
+      &quot;effective_from&quot;: &quot;2027-01-01&quot;,
+      &quot;msrp&quot;: {
+        &quot;from&quot;: 2.4,
+        &quot;to&quot;: 2.5
+      },
+      &quot;partner_cost&quot;: {
+        &quot;from&quot;: 1.68,
+        &quot;to&quot;: 1.75
+      }
+    }
+  ]
+}</code></pre>
+</div>
+<div class="table-wrap"><table><thead><tr><th>Term code</th><th>Meaning</th></tr></thead><tbody><tr><td><code>P1M</code></td><td>Monthly term, renews every month</td></tr><tr><td><code>P1Y</code></td><td>One-year term</td></tr><tr><td><code>P3Y</code></td><td>Three-year term (Advanced only)</td></tr></tbody></table></div><nav class="docs-pager"><a href="authentication.html">← Authentication</a><a href="customers.html">Customers →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a><p>Cloud email security for organisations of every size, delivered through a global network of partners.</p>
+<p class="small">Bastionmail Security, Inc.<br>500 Congress Avenue, Suite 1400, Austin, TX 78701, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/email-protection.html">Bastionmail Email Protection</a></li><li><a href="../products/archiving.html">Bastionmail Archiving</a></li><li><a href="../products/awareness-training.html">Bastionmail Awareness Training</a></li><li><a href="../products/dmarc-manager.html">Bastionmail DMARC Manager</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Bastionmail Security, Inc.. All rights reserved.</span><span>bastionmail.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

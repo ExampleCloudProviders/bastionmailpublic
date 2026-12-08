@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scheduled changes | Bastionmail</title>
+<meta name="description" content="Quantity, term and edition changes applied at renewal.">
+<meta property="og:title" content="Scheduled changes | Bastionmail">
+<meta property="og:description" content="Quantity, term and edition changes applied at renewal.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#4f46e5;--primary-dark:#3730a3;--accent:#22d3ee;--ink:#0f172a;--hero-from:#1e1b4b;--hero-to:#4338ca;--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/dmarc-manager.html">New: DMARC Manager is now generally available <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Bastionmail home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Bastionmail Partner API</a></p><h1>Scheduled changes</h1><p class="lead-dark">Quantity, term and edition changes applied at renewal.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html">Customers</a><a href="resellers.html">Resellers</a><a href="subscriptions.html">Subscriptions</a><a href="scheduled-changes.html" class="active">Scheduled changes</a><a href="addons.html">Add-ons</a><a href="mailboxes.html">Mailboxes and console access</a><a href="validation.html">Order validation and policies</a><a href="webhooks.html">Webhooks</a><a href="billing.html">Statements</a><a class="docs-md" href="bastionmail-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Changes that are not allowed mid-term (decreases and downgrades on annual and 3-year terms, term changes) can be scheduled for the next renewal. One scheduled change per subscription is allowed; it can be updated or deleted until the day before renewal.</p>
+<div class="endpoint" id="post-subscriptions-id-scheduled-changes">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/subscriptions/{id}/scheduled-changes</code></div>
+<h4>Schedule a change at renewal</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>quantity</td><td>integer</td><td>no</td><td>Quantity from the renewal date</td></tr><tr><td>term</td><td>string</td><td>no</td><td>New term</td></tr><tr><td>billing_frequency</td><td>string</td><td>no</td><td>New billing frequency</td></tr><tr><td>target_sku</td><td>string</td><td>no</td><td>Edition from the renewal date</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;quantity&quot;: 90,
+  &quot;term&quot;: &quot;P1M&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;chg_44MV&quot;,
+  &quot;subscription_id&quot;: &quot;sub_3MZ81&quot;,
+  &quot;apply_on&quot;: &quot;2027-10-02&quot;,
+  &quot;quantity&quot;: 90,
+  &quot;term&quot;: &quot;P1M&quot;,
+  &quot;status&quot;: &quot;scheduled&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="put-subscriptions-id-scheduled-changes-change-id">
+<div class="endpoint-head"><span class="method method-put">PUT</span><code class="path">/subscriptions/{id}/scheduled-changes/{change_id}</code></div>
+<h4>Update a scheduled change</h4>
+</div>
+<div class="endpoint" id="delete-subscriptions-id-scheduled-changes-change-id">
+<div class="endpoint-head"><span class="method method-delete">DELETE</span><code class="path">/subscriptions/{id}/scheduled-changes/{change_id}</code></div>
+<h4>Delete a scheduled change</h4>
+</div><nav class="docs-pager"><a href="subscriptions.html">← Subscriptions</a><a href="addons.html">Add-ons →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a><p>Cloud email security for organisations of every size, delivered through a global network of partners.</p>
+<p class="small">Bastionmail Security, Inc.<br>500 Congress Avenue, Suite 1400, Austin, TX 78701, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/email-protection.html">Bastionmail Email Protection</a></li><li><a href="../products/archiving.html">Bastionmail Archiving</a></li><li><a href="../products/awareness-training.html">Bastionmail Awareness Training</a></li><li><a href="../products/dmarc-manager.html">Bastionmail DMARC Manager</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Bastionmail Security, Inc.. All rights reserved.</span><span>bastionmail.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

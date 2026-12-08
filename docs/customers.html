@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customers | Bastionmail</title>
+<meta name="description" content="Create, look up, update and delete end customers.">
+<meta property="og:title" content="Customers | Bastionmail">
+<meta property="og:description" content="Create, look up, update and delete end customers.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#4f46e5;--primary-dark:#3730a3;--accent:#22d3ee;--ink:#0f172a;--hero-from:#1e1b4b;--hero-to:#4338ca;--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/dmarc-manager.html">New: DMARC Manager is now generally available <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Bastionmail home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Bastionmail Partner API</a></p><h1>Customers</h1><p class="lead-dark">Create, look up, update and delete end customers.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html" class="active">Customers</a><a href="resellers.html">Resellers</a><a href="subscriptions.html">Subscriptions</a><a href="scheduled-changes.html">Scheduled changes</a><a href="addons.html">Add-ons</a><a href="mailboxes.html">Mailboxes and console access</a><a href="validation.html">Order validation and policies</a><a href="webhooks.html">Webhooks</a><a href="billing.html">Statements</a><a class="docs-md" href="bastionmail-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>A customer is the organisation that uses Bastionmail. Create it before the first order. Use <code>external_ref</code> to store your own account ID: it is unique per partner and can be used to check whether a customer already exists.</p>
+<div class="endpoint" id="get-customers-fields">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/customers/fields</code></div>
+<h4>List the customer fields</h4>
+<p>Returns the fields a customer needs besides the company details, so your platform can collect them at checkout.</p>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;name&quot;: &quot;primary_domain&quot;,
+      &quot;label&quot;: &quot;Primary email domain&quot;,
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;required&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;region&quot;,
+      &quot;label&quot;: &quot;Data region&quot;,
+      &quot;type&quot;: &quot;enum&quot;,
+      &quot;values&quot;: [
+        &quot;us&quot;,
+        &quot;eu&quot;,
+        &quot;uk&quot;
+      ],
+      &quot;required&quot;: true
+    },
+    {
+      &quot;name&quot;: &quot;mail_platform&quot;,
+      &quot;label&quot;: &quot;Mail platform&quot;,
+      &quot;type&quot;: &quot;enum&quot;,
+      &quot;values&quot;: [
+        &quot;microsoft365&quot;,
+        &quot;google_workspace&quot;
+      ],
+      &quot;required&quot;: true
+    }
+  ]
+}</code></pre>
+</div>
+<div class="endpoint" id="post-customers">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/customers</code></div>
+<h4>Create a customer</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>external_ref</td><td>string</td><td>yes</td><td>Your account ID, unique per partner</td></tr><tr><td>company_name</td><td>string</td><td>yes</td><td>Legal name</td></tr><tr><td>primary_domain</td><td>string</td><td>yes</td><td>Primary email domain</td></tr><tr><td>region</td><td>string</td><td>yes</td><td><code>us</code>, <code>eu</code> or <code>uk</code>; cannot be changed later</td></tr><tr><td>mail_platform</td><td>string</td><td>yes</td><td><code>microsoft365</code> or <code>google_workspace</code></td></tr><tr><td>admin_contact</td><td>object</td><td>yes</td><td><code>first_name</code>, <code>last_name</code>, <code>email</code>, <code>phone</code></td></tr><tr><td>address</td><td>object</td><td>yes</td><td><code>line1</code>, <code>line2</code>, <code>city</code>, <code>postal_code</code>, <code>state</code>, <code>country</code> (ISO 3166-1 alpha-2)</td></tr><tr><td>reseller_id</td><td>string</td><td>no</td><td>Reseller that owns the customer (distributors only)</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;external_ref&quot;: &quot;ACC-3000&quot;,
+  &quot;company_name&quot;: &quot;Northwind Health LLC&quot;,
+  &quot;primary_domain&quot;: &quot;northwindhealth.example&quot;,
+  &quot;region&quot;: &quot;us&quot;,
+  &quot;mail_platform&quot;: &quot;microsoft365&quot;,
+  &quot;admin_contact&quot;: {
+    &quot;first_name&quot;: &quot;Avery&quot;,
+    &quot;last_name&quot;: &quot;Cole&quot;,
+    &quot;email&quot;: &quot;avery.cole@northwindhealth.example&quot;,
+    &quot;phone&quot;: &quot;+1 512 555 0100&quot;
+  },
+  &quot;address&quot;: {
+    &quot;line1&quot;: &quot;123 Main Street&quot;,
+    &quot;city&quot;: &quot;Chicago&quot;,
+    &quot;postal_code&quot;: &quot;60601&quot;,
+    &quot;state&quot;: &quot;IL&quot;,
+    &quot;country&quot;: &quot;US&quot;
+  }
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;cus_8HD2LQ&quot;,
+  &quot;external_ref&quot;: &quot;ACC-3000&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;created_at&quot;: &quot;2026-10-02T09:14:00Z&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>external_ref_exists</td><td>A customer with this <code>external_ref</code> exists; its <code>id</code> is returned in the error</td></tr><tr><td>409</td><td>domain_claimed</td><td>The domain belongs to another customer</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-customers">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/customers</code></div>
+<h4>Find customers</h4>
+<p>Look up a customer by your reference or by domain to check whether it exists before creating it.</p>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>external_ref</td><td>query</td><td>string</td><td>no</td><td>Your account ID</td></tr><tr><td>domain</td><td>query</td><td>string</td><td>no</td><td>Primary email domain</td></tr><tr><td>reseller_id</td><td>query</td><td>string</td><td>no</td><td>Customers of one reseller</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;cus_8HD2LQ&quot;,
+      &quot;external_ref&quot;: &quot;ACC-3000&quot;,
+      &quot;company_name&quot;: &quot;Northwind Health LLC&quot;,
+      &quot;status&quot;: &quot;active&quot;
+    }
+  ],
+  &quot;next_cursor&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="patch-customers-id">
+<div class="endpoint-head"><span class="method method-patch">PATCH</span><code class="path">/customers/{id}</code></div>
+<h4>Update a customer</h4>
+<p>Updates the company details, admin contact or address. <code>region</code> and <code>primary_domain</code> cannot be changed.</p>
+</div>
+<div class="endpoint" id="delete-customers-id">
+<div class="endpoint-head"><span class="method method-delete">DELETE</span><code class="path">/customers/{id}</code></div>
+<h4>Delete a customer</h4>
+<p>Deletes a customer with no active or suspended subscriptions. Data is purged after 30 days.</p>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>409</td><td>has_active_subscriptions</td><td>Cancel the subscriptions first</td></tr></tbody></table></div>
+</div><nav class="docs-pager"><a href="catalog.html">← Catalog and pricing</a><a href="resellers.html">Resellers →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a><p>Cloud email security for organisations of every size, delivered through a global network of partners.</p>
+<p class="small">Bastionmail Security, Inc.<br>500 Congress Avenue, Suite 1400, Austin, TX 78701, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/email-protection.html">Bastionmail Email Protection</a></li><li><a href="../products/archiving.html">Bastionmail Archiving</a></li><li><a href="../products/awareness-training.html">Bastionmail Awareness Training</a></li><li><a href="../products/dmarc-manager.html">Bastionmail DMARC Manager</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Bastionmail Security, Inc.. All rights reserved.</span><span>bastionmail.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

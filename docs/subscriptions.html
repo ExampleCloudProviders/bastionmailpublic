@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscriptions | Bastionmail</title>
+<meta name="description" content="Orders and the whole lifecycle: quantity, edition, suspend, resume, cancel, trial conversion.">
+<meta property="og:title" content="Subscriptions | Bastionmail">
+<meta property="og:description" content="Orders and the whole lifecycle: quantity, edition, suspend, resume, cancel, trial conversion.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#4f46e5;--primary-dark:#3730a3;--accent:#22d3ee;--ink:#0f172a;--hero-from:#1e1b4b;--hero-to:#4338ca;--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/dmarc-manager.html">New: DMARC Manager is now generally available <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Bastionmail home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Bastionmail Partner API</a></p><h1>Subscriptions</h1><p class="lead-dark">Orders and the whole lifecycle: quantity, edition, suspend, resume, cancel, trial conversion.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html">Customers</a><a href="resellers.html">Resellers</a><a href="subscriptions.html" class="active">Subscriptions</a><a href="scheduled-changes.html">Scheduled changes</a><a href="addons.html">Add-ons</a><a href="mailboxes.html">Mailboxes and console access</a><a href="validation.html">Order validation and policies</a><a href="webhooks.html">Webhooks</a><a href="billing.html">Statements</a><a class="docs-md" href="bastionmail-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>A subscription is one product for one customer, with a quantity, a term and a billing frequency. Creating it places the order and provisions the service. Provisioning is asynchronous and usually completes in under 60 seconds: the subscription starts in <code>provisioning</code> and moves to <code>active</code>, and the <code>subscription.activated</code> webhook is sent.</p>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td><code>provisioning</code></td><td>Order accepted, service being set up</td></tr><tr><td><code>active</code></td><td>Service running and billed</td></tr><tr><td><code>suspended</code></td><td>Service paused by the partner; mail is not inspected; billing continues</td></tr><tr><td><code>pending_cancellation</code></td><td>Cancelled, active until the end of the term</td></tr><tr><td><code>cancelled</code></td><td>Service stopped</td></tr><tr><td><code>failed</code></td><td>Provisioning failed; see <code>failure_reason</code></td></tr></tbody></table></div>
+<div class="endpoint" id="post-subscriptions">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/subscriptions</code></div>
+<h4>Create a subscription (place an order)</h4>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>customer_id</td><td>string</td><td>yes</td><td>Customer ID</td></tr><tr><td>sku</td><td>string</td><td>yes</td><td>Base product SKU</td></tr><tr><td>quantity</td><td>integer</td><td>yes</td><td>Number of mailboxes or domains</td></tr><tr><td>term</td><td>string</td><td>yes</td><td><code>P1M</code>, <code>P1Y</code> or <code>P3Y</code></td></tr><tr><td>billing_frequency</td><td>string</td><td>yes</td><td><code>monthly</code> or <code>upfront</code></td></tr><tr><td>auto_renew</td><td>boolean</td><td>no</td><td>Default <code>true</code></td></tr><tr><td>trial</td><td>boolean</td><td>no</td><td>Start a 30-day trial instead of a paid subscription</td></tr><tr><td>addons</td><td>array</td><td>no</td><td>Add-ons to provision with the order: <code>sku</code>, <code>quantity</code></td></tr><tr><td>external_ref</td><td>string</td><td>no</td><td>Your subscription ID</td></tr><tr><td>dry_run</td><td>boolean</td><td>no</td><td>Validate the order without placing it (see Order validation)</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;customer_id&quot;: &quot;cus_8HD2LQ&quot;,
+  &quot;sku&quot;: &quot;BM-EP-ADV&quot;,
+  &quot;quantity&quot;: 120,
+  &quot;term&quot;: &quot;P1Y&quot;,
+  &quot;billing_frequency&quot;: &quot;monthly&quot;,
+  &quot;auto_renew&quot;: true,
+  &quot;addons&quot;: [
+    {
+      &quot;sku&quot;: &quot;BM-ARC&quot;,
+      &quot;quantity&quot;: 120
+    }
+  ],
+  &quot;external_ref&quot;: &quot;15FB8D75-6EA1-4824-803A-4DB961D06184&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sub_3MZ81&quot;,
+  &quot;status&quot;: &quot;provisioning&quot;,
+  &quot;customer_id&quot;: &quot;cus_8HD2LQ&quot;,
+  &quot;sku&quot;: &quot;BM-EP-ADV&quot;,
+  &quot;quantity&quot;: 120,
+  &quot;term&quot;: &quot;P1Y&quot;,
+  &quot;billing_frequency&quot;: &quot;monthly&quot;,
+  &quot;start_date&quot;: &quot;2026-10-02&quot;,
+  &quot;end_date&quot;: &quot;2027-10-01&quot;,
+  &quot;auto_renew&quot;: true,
+  &quot;addons&quot;: [
+    {
+      &quot;id&quot;: &quot;add_77QP&quot;,
+      &quot;sku&quot;: &quot;BM-ARC&quot;,
+      &quot;quantity&quot;: 120,
+      &quot;status&quot;: &quot;provisioning&quot;
+    }
+  ],
+  &quot;console_url&quot;: &quot;https://console.bastionmail.example/t/cus_8HD2LQ&quot;
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>422</td><td>quantity_below_minimum</td><td>Quantity under the product minimum</td></tr><tr><td>422</td><td>subscription_exists</td><td>The customer already has an active subscription of this product family</td></tr><tr><td>422</td><td>trial_already_used</td><td>The customer used its trial</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="get-subscriptions-id">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/subscriptions/{id}</code></div>
+<h4>Get a subscription</h4>
+<p>Returns the subscription with its add-ons, status and current term dates.</p>
+</div>
+<div class="endpoint" id="get-subscriptions">
+<div class="endpoint-head"><span class="method method-get">GET</span><code class="path">/subscriptions</code></div>
+<h4>List subscriptions</h4>
+<h5>Parameters</h5>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>In</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>customer_id</td><td>query</td><td>string</td><td>no</td><td>Subscriptions of one customer</td></tr><tr><td>status</td><td>query</td><td>string</td><td>no</td><td>Filter by status</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="patch-subscriptions-id">
+<div class="endpoint-head"><span class="method method-patch">PATCH</span><code class="path">/subscriptions/{id}</code></div>
+<h4>Update quantity or auto-renewal</h4>
+<p>Increases apply immediately and are prorated. On <code>P1Y</code> and <code>P3Y</code> terms decreases are accepted only within 7 days of the start or renewal date; otherwise schedule them for renewal (see Scheduled changes).</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>quantity</td><td>integer</td><td>no</td><td>New quantity</td></tr><tr><td>auto_renew</td><td>boolean</td><td>no</td><td>Turn auto-renewal on or off</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;quantity&quot;: 150
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sub_3MZ81&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;quantity&quot;: 150,
+  &quot;proration&quot;: {
+    &quot;amount&quot;: 82.33,
+    &quot;currency&quot;: &quot;USD&quot;
+  }
+}</code></pre>
+<h5>Errors</h5>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Code</th><th>Meaning</th></tr></thead><tbody><tr><td>422</td><td>decrease_not_allowed</td><td>Decrease outside the 7-day window on an annual or 3-year term</td></tr></tbody></table></div>
+</div>
+<div class="endpoint" id="post-subscriptions-id-change-plan">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/subscriptions/{id}/change-plan</code></div>
+<h4>Upgrade or downgrade the edition</h4>
+<p>Upgrades (for example <code>BM-EP-STD</code> to <code>BM-EP-ADV</code>) apply immediately with proration. Downgrades are scheduled for the next renewal and returned as a scheduled change.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>target_sku</td><td>string</td><td>yes</td><td>SKU listed in <code>upgrade_to</code> or <code>downgrade_to</code></td></tr><tr><td>quantity</td><td>integer</td><td>no</td><td>New quantity; default is the current one</td></tr></tbody></table></div>
+<h5>Example request</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;target_sku&quot;: &quot;BM-EP-ADV&quot;
+}</code></pre>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sub_3MZ81&quot;,
+  &quot;sku&quot;: &quot;BM-EP-ADV&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;effective&quot;: &quot;immediate&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="post-subscriptions-id-suspend">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/subscriptions/{id}/suspend</code></div>
+<h4>Suspend a subscription</h4>
+<p>Stops inspection for the customer, for example for non-payment. Billing continues while suspended.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>reason</td><td>string</td><td>no</td><td><code>non_payment</code>, <code>customer_request</code> or <code>other</code></td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sub_3MZ81&quot;,
+  &quot;status&quot;: &quot;suspended&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="post-subscriptions-id-resume">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/subscriptions/{id}/resume</code></div>
+<h4>Resume a subscription</h4>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sub_3MZ81&quot;,
+  &quot;status&quot;: &quot;active&quot;
+}</code></pre>
+</div>
+<div class="endpoint" id="post-subscriptions-id-cancel">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/subscriptions/{id}/cancel</code></div>
+<h4>Cancel a subscription</h4>
+<p><code>P1M</code> subscriptions stop at the end of the current month. <code>P1Y</code> and <code>P3Y</code> subscriptions cancelled within 7 days of the start or renewal date stop immediately with a full refund; otherwise they move to <code>pending_cancellation</code> until the end of the term. Add-ons are cancelled with the subscription.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>reason</td><td>string</td><td>no</td><td>Free text</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sub_3MZ81&quot;,
+  &quot;status&quot;: &quot;pending_cancellation&quot;,
+  &quot;effective_date&quot;: &quot;2027-10-01&quot;,
+  &quot;refund&quot;: null
+}</code></pre>
+</div>
+<div class="endpoint" id="post-subscriptions-id-convert-trial">
+<div class="endpoint-head"><span class="method method-post">POST</span><code class="path">/subscriptions/{id}/convert-trial</code></div>
+<h4>Convert a trial to a paid subscription</h4>
+<p>Converts a trial in progress to a paid subscription without interrupting the service. Term and billing frequency are required.</p>
+<h5>Request body</h5>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>term</td><td>string</td><td>yes</td><td><code>P1M</code>, <code>P1Y</code> or <code>P3Y</code></td></tr><tr><td>billing_frequency</td><td>string</td><td>yes</td><td><code>monthly</code> or <code>upfront</code></td></tr><tr><td>quantity</td><td>integer</td><td>no</td><td>Default is the trial quantity</td></tr></tbody></table></div>
+<h5>Example response</h5>
+<pre class="code" data-lang="json"><code>{
+  &quot;id&quot;: &quot;sub_9TR22&quot;,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;trial&quot;: false,
+  &quot;term&quot;: &quot;P1Y&quot;
+}</code></pre>
+</div><nav class="docs-pager"><a href="resellers.html">← Resellers</a><a href="scheduled-changes.html">Scheduled changes →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a><p>Cloud email security for organisations of every size, delivered through a global network of partners.</p>
+<p class="small">Bastionmail Security, Inc.<br>500 Congress Avenue, Suite 1400, Austin, TX 78701, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/email-protection.html">Bastionmail Email Protection</a></li><li><a href="../products/archiving.html">Bastionmail Archiving</a></li><li><a href="../products/awareness-training.html">Bastionmail Awareness Training</a></li><li><a href="../products/dmarc-manager.html">Bastionmail DMARC Manager</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Bastionmail Security, Inc.. All rights reserved.</span><span>bastionmail.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

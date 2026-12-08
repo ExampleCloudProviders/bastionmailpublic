@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order validation and policies | Bastionmail</title>
+<meta name="description" content="Check an order before placing it, and the commercial rules the API enforces.">
+<meta property="og:title" content="Order validation and policies | Bastionmail">
+<meta property="og:description" content="Check an order before placing it, and the commercial rules the API enforces.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>:root{--primary:#4f46e5;--primary-dark:#3730a3;--accent:#22d3ee;--ink:#0f172a;--hero-from:#1e1b4b;--hero-to:#4338ca;--font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}</style>
+</head>
+<body>
+<div class="announce"><a href="../products/dmarc-manager.html">New: DMARC Manager is now generally available <span aria-hidden="true">→</span></a></div>
+<header class="site-header">
+<div class="container header-inner">
+<a class="brand" href="../index.html" aria-label="Bastionmail home"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a>
+<button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="main-nav" aria-label="Main"><a href="../products/index.html">Products</a><a href="../solutions.html">Solutions</a><a href="../pricing.html">Pricing</a><a href="../partners.html">Partners</a><a href="../developers.html" class="active">Developers</a><a href="../company.html">Company</a></nav>
+<div class="header-actions"><a class="link-quiet" href="../contact.html">Contact</a><a class="btn btn-primary btn-sm" href="../contact.html?topic=sales">Book a demo</a></div>
+</div>
+</header>
+<main id="main">
+<section class="docs-hero"><div class="container"><p class="eyebrow"><a href="index.html">Bastionmail Partner API</a></p><h1>Order validation and policies</h1><p class="lead-dark">Check an order before placing it, and the commercial rules the API enforces.</p></div></section>
+<section class="section"><div class="container docs-layout"><aside class="docs-nav"><p class="docs-nav-title">Partner API reference</p><a href="index.html">Overview</a><a href="getting-started.html">Getting started</a><a href="authentication.html">Authentication</a><a href="catalog.html">Catalog and pricing</a><a href="customers.html">Customers</a><a href="resellers.html">Resellers</a><a href="subscriptions.html">Subscriptions</a><a href="scheduled-changes.html">Scheduled changes</a><a href="addons.html">Add-ons</a><a href="mailboxes.html">Mailboxes and console access</a><a href="validation.html" class="active">Order validation and policies</a><a href="webhooks.html">Webhooks</a><a href="billing.html">Statements</a><a class="docs-md" href="bastionmail-api.md">Download as Markdown</a></aside><article class="docs-content prose"><p>Send any order with <code>&quot;dry_run&quot;: true</code> to check it against the rules below without placing it. The response lists every violation, so your storefront can stop an invalid order before checkout.</p>
+<pre class="code" data-lang="json"><code>{
+  &quot;valid&quot;: false,
+  &quot;violations&quot;: [
+    {&quot;code&quot;: &quot;quantity_below_minimum&quot;, &quot;field&quot;: &quot;quantity&quot;, &quot;message&quot;: &quot;Email Protection requires at least 5 mailboxes.&quot;}
+  ]
+}</code></pre>
+<div class="table-wrap"><table><thead><tr><th>Rule</th><th>Applies to</th><th>Error code</th></tr></thead><tbody><tr><td>Minimum 5 mailboxes</td><td><code>BM-EP-STD</code>, <code>BM-EP-ADV</code></td><td><code>quantity_below_minimum</code></td></tr><tr><td>Maximum 50,000 mailboxes per subscription</td><td>All mailbox products</td><td><code>quantity_above_maximum</code></td></tr><tr><td>One active subscription per product family and customer</td><td>Email Protection, DMARC Manager</td><td><code>subscription_exists</code></td></tr><tr><td>Quantity decrease only within 7 days of start or renewal</td><td><code>P1Y</code>, <code>P3Y</code> terms</td><td><code>decrease_not_allowed</code></td></tr><tr><td>Cancellation with refund only within 7 days</td><td><code>P1Y</code>, <code>P3Y</code> terms</td><td>returned as <code>refund: null</code></td></tr><tr><td>Add-on quantity at most the base quantity</td><td><code>BM-ARC</code>, <code>BM-SAT</code></td><td><code>addon_quantity_exceeds_base</code></td></tr><tr><td>One trial per customer, up to 100 mailboxes</td><td>Email Protection</td><td><code>trial_already_used</code></td></tr><tr><td><code>P3Y</code> term only for the Advanced edition</td><td><code>BM-EP-ADV</code></td><td><code>term_not_available</code></td></tr></tbody></table></div><nav class="docs-pager"><a href="mailboxes.html">← Mailboxes and console access</a><a href="webhooks.html">Webhooks →</a></nav></article></div></section>
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div class="footer-brand"><a class="brand" href="../index.html"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,2 29,7 29,16 16,30 3,16 3,7" fill="var(--primary)"/><polygon points="16,8 23,11 23,16 16,24 9,16 9,11" fill="var(--accent)"/></svg><span class="wordmark">Bastionmail</span></a><p>Cloud email security for organisations of every size, delivered through a global network of partners.</p>
+<p class="small">Bastionmail Security, Inc.<br>500 Congress Avenue, Suite 1400, Austin, TX 78701, United States</p></div>
+<div><h4>Products</h4><ul><li><a href="../products/email-protection.html">Bastionmail Email Protection</a></li><li><a href="../products/archiving.html">Bastionmail Archiving</a></li><li><a href="../products/awareness-training.html">Bastionmail Awareness Training</a></li><li><a href="../products/dmarc-manager.html">Bastionmail DMARC Manager</a></li></ul></div>
+<div><h4>Resources</h4><ul><li><a href="../developers.html">Developers</a></li><li><a href="../docs/index.html">Partner API reference</a></li><li><a href="../pricing.html">Pricing</a></li><li><a href="../solutions.html">Solutions</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="../company.html">About us</a></li><li><a href="../partners.html">Partner program</a></li><li><a href="../contact.html">Contact sales</a></li><li><a href="../contact.html?topic=support">Support</a></li></ul></div>
+<div><h4>Legal</h4><ul><li><a href="../legal/terms.html">Terms of service</a></li><li><a href="../legal/privacy.html">Privacy notice</a></li></ul></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 Bastionmail Security, Inc.. All rights reserved.</span><span>bastionmail.example</span></div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>
